@@ -1,0 +1,1 @@
+package laba3; import java.util.Objects; public record Assignment(String servantName,String task,String employerName){public Assignment{Objects.requireNonNull(servantName);Objects.requireNonNull(task);Objects.requireNonNull(employerName);}public String description(){return employerName+" нанимает "+servantName+": "+task+".";}}

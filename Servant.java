@@ -1,0 +1,7 @@
+package laba3; import java.util.*; public final class Servant extends Person {
+ private final int strength;private Baron assigned;public Servant(String n,int s){super(n);if(s<1)throw new IllegalArgumentException("Сила должна быть положительной.");strength=s;}public String role(){return "Слуга";}
+ Assignment assignTo(Baron b,Countess c)throws HiringException{if(getStatus()==Status.INJURED||getStatus()==Status.IN_HOSPITAL)throw new HiringException("Слуга не может работать из-за травмы.");assigned=b;setStatus(Status.WORKING);return new Assignment(getName(),"возить живот барона "+b.getName(),c.getName());}
+ void pushBelly(Baron b,int d,Random r)throws HiringException,InjuryException{Objects.requireNonNull(r);if(d<=0)throw new HiringException("Расстояние должно быть больше нуля.");if(assigned==null||!assigned.equals(b))throw new HiringException("Слуга не назначен этому барону.");boolean wild=r.nextDouble()<.35;int w=b.getWeightKg()+(wild?25:0);if(w>strength){if(wild){setStatus(Status.INJURED);throw new InjuryException("слуга переоценил свои силы и надорвал спину.");}throw new HiringException("Слуге не хватает сил для этой работы.");}History.push(b,d);}
+ void hospitalize(){if(getStatus()!=Status.INJURED)throw new IllegalStateException("В больницу принимают только травмированного слугу.");setStatus(Status.IN_HOSPITAL);}
+ public String toString(){return super.toString()+(assigned==null?", поручения нет":", обслуживает: "+assigned.getName());}
+}

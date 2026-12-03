@@ -1,0 +1,1 @@
+package laba3; public enum Mood {CALM,HAPPY,SAD,ANGRY}

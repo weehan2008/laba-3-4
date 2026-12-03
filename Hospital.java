@@ -1,0 +1,1 @@
+package laba3; import java.util.*; public final class Hospital {private final List<Servant> patients=new ArrayList<>();public void admit(Servant s){Objects.requireNonNull(s);s.hospitalize();patients.add(s);History.hospital(s);}}

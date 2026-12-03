@@ -1,0 +1,1 @@
+package laba3; public interface Observer {void observe(Person person);}
